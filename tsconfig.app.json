@@ -15,6 +15,7 @@
             // (`$mecarvit`, etc.) never attaches to component instances.
             "vue": ["./node_modules/vue"],
             "@vue/runtime-core": ["./node_modules/@vue/runtime-core"],
+            "@vue/runtime-dom": ["./node_modules/@vue/runtime-dom"],
             // `cht-design-system` has no runtime dependency on vue-router, so its
             // global `RouterLink`/`RouterView` declarations resolve it from here.
             "vue-router": ["./node_modules/vue-router"]

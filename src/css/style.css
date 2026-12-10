@@ -144,6 +144,25 @@ pre code {
     color: var(--color-background) !important;
 }
 
+[data-cht-movable-box] {
+    position: absolute;
+}
+
+[movable]:not([movable="false"]) {
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+
+[movable]:not([movable="false"])
+    :is(button, a, input, textarea, select, [role="button"], [data-no-drag]) {
+    cursor: auto;
+}
+
+[movable]:not([movable="false"]) :is(button, a, [role="button"]) {
+    cursor: pointer;
+}
+
 pre code {
     @apply rounded-none bg-transparent p-0;
 }

@@ -3,15 +3,21 @@
         <section>
             <h1>Resizable</h1>
 
-            <p>Container sem estilo próprio, com bordas arrastáveis. O cursor muda para indicar redimensionamento. O tamanho nunca passa do pai nem dos limites <code>maxWidth</code> e <code>maxHeight</code>.</p>
+            <p>
+                Container sem estilo próprio, com bordas arrastáveis. O cursor muda para indicar
+                redimensionamento. O tamanho nunca passa do pai nem dos limites
+                <code>maxWidth</code> e <code>maxHeight</code>.
+            </p>
         </section>
 
         <section>
             <h3>Todas as bordas</h3>
 
             <p>
-                <code>resize="all"</code> (padrão) e <code>hover-border</code> para a borda
-                <code>border-ring</code> no hover.
+                <code>resize="all"</code>, <code>hover-border</code> (<code>border-ring</code> no
+                hover) e <code>show-size-overlay</code> (tamanho atual ao arrastar) vêm ativos por
+                padrão. Passe <code>:hover-border="false"</code> ou
+                <code>:show-size-overlay="false"</code> para desativar.
             </p>
         </section>
 
@@ -44,7 +50,11 @@
         <section>
             <h3>Isolar o resize</h3>
 
-            <p><code>resize</code> aceita um eixo, <code>horizontal</code> ou <code>vertical</code>, ou um lado, <code>left</code>, <code>right</code>, <code>top</code> ou <code>bottom</code>.</p>
+            <p>
+                <code>resize</code> aceita um eixo, <code>horizontal</code> ou
+                <code>vertical</code>, ou um lado, <code>left</code>, <code>right</code>,
+                <code>top</code> ou <code>bottom</code>.
+            </p>
         </section>
 
         <section class="mb-8">
@@ -77,6 +87,37 @@
                             :max-width="320"
                         >
                             <p class="text-sm">Só a borda direita</p>
+                        </Resizable>
+                    </div>
+                </div>
+            </DocsExample>
+        </section>
+
+        <section>
+            <h3>Desabilitar lados ou cantos específicos</h3>
+
+            <p>
+                <code>disabled-edges</code> aceita string ou array com lados e cantos a bloquear
+                (<code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>,
+                <code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>,
+                <code>bottom-right</code> ou os códigos <code>n</code>, <code>s</code>,
+                <code>e</code>, <code>w</code>, <code>nw</code>, <code>ne</code>, <code>sw</code>,
+                <code>se</code>) — útil quando há um botão no canto superior direito.
+            </p>
+        </section>
+
+        <section class="mb-8">
+            <DocsExample label="Sem resize no canto superior direito">
+                <div class="p-4">
+                    <div class="relative h-48 overflow-hidden rounded border bg-muted/30">
+                        <Resizable
+                            class="absolute top-4 left-4 bg-card p-3"
+                            :disabled-edges="['top-right']"
+                            :width="220"
+                            :height="112"
+                            :max-width="360"
+                        >
+                            <p class="text-sm">Canto <code>top-right</code> livre para botões</p>
                         </Resizable>
                     </div>
                 </div>

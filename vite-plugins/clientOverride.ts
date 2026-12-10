@@ -54,6 +54,12 @@ export function clientOverridePlugin(): Plugin {
         overridePath = resolveOverridePath(process.env.CLIENT);
     };
 
+    const activeOverridePath = () => {
+        syncOverridePath();
+
+        return overridePath;
+    };
+
     return {
         name: "client-override",
         enforce: "post",
@@ -82,15 +88,16 @@ export function clientOverridePlugin(): Plugin {
 
             server.middlewares.use((req, res, next) => {
                 const url = req.url?.split("?")[0];
+                const currentPath = url === OVERRIDE_DEV_URL ? activeOverridePath() : null;
 
-                if (url !== OVERRIDE_DEV_URL || !overridePath) {
+                if (!currentPath) {
                     next();
                     return;
                 }
 
                 res.setHeader("Content-Type", "text/css; charset=utf-8");
                 res.setHeader("Cache-Control", "no-store");
-                res.end(fs.readFileSync(overridePath, "utf8"));
+                res.end(fs.readFileSync(currentPath, "utf8"));
             });
         },
 
@@ -99,13 +106,15 @@ export function clientOverridePlugin(): Plugin {
          * @returns {Array<{tag: string, attrs: Record<string, string>, injectTo: string}>} The transformed HTML
          */
         transformIndexHtml() {
-            if (!overridePath) {
+            const currentPath = activeOverridePath();
+
+            if (!currentPath) {
                 return [];
             }
 
             const href = isBuild
                 ? `./${OVERRIDE_BUILD_FILE}`
-                : `${OVERRIDE_DEV_URL}?t=${fs.statSync(overridePath).mtimeMs}`;
+                : `${OVERRIDE_DEV_URL}?t=${fs.statSync(currentPath).mtimeMs}`;
 
             return [
                 {
@@ -124,14 +133,16 @@ export function clientOverridePlugin(): Plugin {
          * @returns {void}
          */
         generateBundle() {
-            if (!overridePath) {
+            const currentPath = activeOverridePath();
+
+            if (!currentPath) {
                 return;
             }
 
             this.emitFile({
                 type: "asset",
                 fileName: OVERRIDE_BUILD_FILE,
-                source: fs.readFileSync(overridePath, "utf8")
+                source: fs.readFileSync(currentPath, "utf8")
             });
         },
 

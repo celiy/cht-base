@@ -512,6 +512,14 @@ export const DOCS_PAGES: DocsPage[] = [
         load: () => import("../pages/docs/components/docs-markdown-component.vue")
     },
     {
+        path: "/docs/components/movable",
+        label: "Movable",
+        icon: "fa-arrows-up-down-left-right",
+        section: CUSTOM,
+        readiness: "warning",
+        load: () => import("../pages/docs/components/movable.vue")
+    },
+    {
         path: "/docs/components/pagination",
         label: "Pagination",
         icon: "fa-cube",
